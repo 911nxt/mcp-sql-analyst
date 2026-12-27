@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-sql-analyst"
+version = "0.1.0"
+description = "Read-only MCP server with AST-based SQL guardrails for safe AI database analytics"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "911nxt" }]
+keywords = ["mcp", "sql", "ai-agents", "sqlglot", "data-analytics", "sqlite", "postgresql"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "mcp>=1.2.0,<2.0.0",
+    "sqlglot>=25.0.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+]
+
+[project.optional-dependencies]
+postgres = [
+    "psycopg[binary]>=3.2.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+mcp-sql-analyst = "mcp_sql_analyst.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/911nxt/mcp-sql-analyst"
+Repository = "https://github.com/911nxt/mcp-sql-analyst"
+Issues = "https://github.com/911nxt/mcp-sql-analyst/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_sql_analyst"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = []
